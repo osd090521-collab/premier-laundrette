@@ -1,0 +1,151 @@
+.contact {
+  padding: var(--space-64) 0;
+  background: white;
+  border-top: 1px solid var(--line);
+}
+
+.contact h2 {
+  margin-bottom: var(--space-12);
+}
+
+.intro {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin-bottom: var(--space-48);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-48);
+}
+
+.formBox, .quickContact {
+  padding: var(--space-32);
+  background: var(--ground);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.formBox h3, .quickContact h3 {
+  margin-bottom: var(--space-24);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.formGroup label {
+  font-weight: 500;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.formGroup input,
+.formGroup textarea {
+  padding: var(--space-12);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(0, 102, 184, 0.1);
+}
+
+.submit {
+  align-self: flex-start;
+  padding: var(--space-12) var(--space-32);
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-height: 44px;
+}
+
+.submit:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+.submit:active {
+  transform: translateY(0);
+}
+
+.success {
+  padding: var(--space-12) var(--space-16);
+  background: #E8F5E9;
+  color: #2E7D32;
+  border-radius: 4px;
+  border-left: 4px solid #4CAF50;
+}
+
+.quickContact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.contactMethod {
+  padding-bottom: var(--space-24);
+  border-bottom: 1px solid var(--line);
+}
+
+.contactMethod:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contactMethod strong {
+  display: block;
+  margin-bottom: var(--space-8);
+  color: var(--ink);
+}
+
+.contactMethod a {
+  display: block;
+  font-weight: 500;
+  margin-bottom: var(--space-8);
+}
+
+.contactMethod p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.note {
+  margin-top: var(--space-8) !important;
+  font-size: 0.85rem;
+  color: var(--muted) !important;
+}
+
+@media (max-width: 768px) {
+  .contact {
+    padding: var(--space-48) 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-32);
+  }
+
+  .formBox, .quickContact {
+    padding: var(--space-24);
+  }
+}

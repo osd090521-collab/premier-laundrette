@@ -1,0 +1,77 @@
+.header {
+  background: var(--ground);
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-24) 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-32);
+}
+
+.logo {
+  flex: 1;
+}
+
+.logo h1 {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-32);
+  align-items: center;
+}
+
+.nav a {
+  font-size: 0.95rem;
+  color: var(--ink);
+  transition: color 0.2s;
+  padding: var(--space-8) var(--space-12);
+  border-radius: 4px;
+}
+
+.nav a:hover {
+  color: var(--accent);
+  background: rgba(0, 102, 184, 0.05);
+}
+
+.nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cta {
+  background: var(--accent) !important;
+  color: white !important;
+  padding: var(--space-12) var(--space-24) !important;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.cta:hover {
+  background: var(--accent-dark) !important;
+}
+
+@media (max-width: 768px) {
+  .inner {
+    gap: var(--space-16);
+  }
+
+  .nav {
+    gap: var(--space-16);
+  }
+
+  .nav a {
+    font-size: 0.875rem;
+    padding: var(--space-8);
+  }
+}
