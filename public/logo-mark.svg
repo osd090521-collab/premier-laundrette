@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Premier Laundrette &amp; Dry Cleaning">
+  <title>Premier Laundrette &amp; Dry Cleaning</title>
+  <g fill="none" stroke="#C9A961" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="24" cy="24" r="22" stroke-width="2"/>
+    <!-- garment hanger: laundry + tailoring in one mark -->
+    <path d="M24 19.5V16a3 3 0 1 0-3-3" stroke-width="2"/>
+    <path d="M24 20.5 12.6 30.4H35.4Z" stroke-width="2"/>
+    <path d="M14.8 34.2h18.4" stroke-width="1.6"/>
+  </g>
+</svg>

@@ -1,64 +1,165 @@
-.services {
-  padding: var(--space-64) 0;
-  background: var(--ground);
+.section {
+  background: #fff;
 }
 
-.services h2 {
-  font-size: 2.2rem;
-  margin-bottom: var(--space-12);
+.head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: var(--space-48);
+  margin-bottom: var(--space-64);
+  padding-bottom: var(--space-40);
+  border-bottom: 1px solid var(--line);
 }
 
-.intro {
-  font-size: 1.125rem;
-  color: var(--muted);
-  margin-bottom: var(--space-48);
-  max-width: 60ch;
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--secondary);
+}
+
+.title em {
+  font-style: normal;
+  color: var(--accent-dark);
+}
+
+.lede {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--ink-light);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: var(--space-32);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
 
+/* Hairline grid rather than floating cards — reads like a printed price list. */
 .card {
-  padding: var(--space-32);
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  transition: all 0.3s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-14);
+  padding: var(--space-40) var(--space-32) var(--space-36);
+  background: #fff;
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    transform var(--dur-slow) var(--ease),
+    background var(--dur) var(--ease);
 }
 
 .card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 8px 24px rgba(0, 102, 184, 0.1);
-  transform: translateY(-4px);
+  background: var(--ground);
+}
+
+.num {
+  position: absolute;
+  top: var(--space-24);
+  right: var(--space-28);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--line-dark);
+  transition: color var(--dur) var(--ease);
+}
+
+.card:hover .num {
+  color: var(--accent);
 }
 
 .icon {
-  font-size: 2.5rem;
-  margin-bottom: var(--space-16);
   display: block;
+  color: var(--accent-dark);
+  transition: transform var(--dur-slow) var(--ease);
 }
 
-.card h3 {
-  font-size: 1.25rem;
-  margin-bottom: var(--space-8);
+.card:hover .icon {
+  transform: translateY(-3px);
 }
 
-.card p {
-  color: var(--muted);
-  font-size: 0.95rem;
+.name {
   margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--secondary);
+}
+
+.desc {
+  flex: 1;
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: var(--ink-light);
+}
+
+.tag {
+  display: inline-block;
+  padding: var(--space-6) var(--space-14);
+  border: 1px solid var(--border-light);
+  border-radius: 100px;
+  background: var(--warm);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.note {
+  margin: var(--space-48) 0 0;
+  text-align: center;
+  font-size: 1rem;
+  color: var(--ink-light);
+}
+
+.note a {
+  font-weight: 600;
+  color: var(--secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px;
+}
+
+.note a:hover {
+  color: var(--accent-dark);
+}
+
+@media (max-width: 980px) {
+  .head {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: var(--space-24);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
-  .services {
-    padding: var(--space-48) 0;
+  .head {
+    margin-bottom: var(--space-40);
+    padding-bottom: var(--space-28);
   }
 
   .grid {
     grid-template-columns: 1fr;
-    gap: var(--space-24);
+  }
+
+  .card {
+    padding: var(--space-32) var(--space-24);
   }
 }

@@ -1,12 +1,11 @@
-'use client'
-
-import { useState } from 'react'
-import styles from './page.module.css'
 import Header from './components/Header'
 import Hero from './components/Hero'
-import Services from './components/Services'
-import Hours from './components/Hours'
+import TrustStrip from './components/TrustStrip'
 import Reviews from './components/Reviews'
+import Services from './components/Services'
+import Gallery from './components/Gallery'
+import ReviewCTA from './components/ReviewCTA'
+import Hours from './components/Hours'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
@@ -17,9 +16,12 @@ export default function Home() {
       <Header />
       <Hero />
       <div id="main-content">
-        <Services />
-        <Hours />
+        <TrustStrip />
         <Reviews />
+        <Services />
+        <Gallery />
+        <ReviewCTA />
+        <Hours />
         <Contact />
       </div>
       <Footer />

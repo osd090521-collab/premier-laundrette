@@ -1,89 +1,136 @@
 .footer {
   background: var(--ink);
-  color: white;
-  padding: var(--space-64) 0 var(--space-32);
-  margin-top: var(--space-48);
+  color: rgba(255, 255, 255, 0.72);
+  /* Extra bottom padding so the fixed WhatsApp pill floats over empty space
+     instead of sitting on top of the credit line. */
+  padding: var(--space-80) 0 var(--space-80);
+  font-size: 0.92rem;
 }
 
-.content {
+.top {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
   gap: var(--space-48);
-  margin-bottom: var(--space-48);
+  padding-bottom: var(--space-56);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.section h4 {
-  font-size: 1rem;
+.blurb {
+  max-width: 38ch;
+  margin: var(--space-20) 0 var(--space-24);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.ratingPill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-10) var(--space-16);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.82rem;
   font-weight: 600;
-  margin-bottom: var(--space-16);
-  color: white;
-  font-family: 'Inter', sans-serif;
+  color: #fff;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
 }
 
-.section p {
-  font-size: 0.95rem;
-  opacity: 0.8;
-  margin: 0;
+.ratingPill:hover {
+  border-color: var(--accent);
+  background: rgba(201, 169, 97, 0.12);
 }
 
-.section ul {
+.colTitle {
+  margin: 0 0 var(--space-20);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.col ul {
   list-style: none;
-  padding: 0;
   margin: 0;
-}
-
-.section li {
-  margin-bottom: var(--space-12);
-  font-size: 0.95rem;
-}
-
-.section a {
-  color: rgba(255, 255, 255, 0.8);
-  transition: color 0.2s;
-}
-
-.section a:hover {
-  color: white;
-}
-
-.contactList {
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-12);
 }
 
-.contactList li {
-  margin-bottom: 0;
+.col a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.col a:hover {
+  color: var(--accent);
+}
+
+.col a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.email {
+  overflow-wrap: anywhere;
+}
+
+.address {
+  font-style: normal;
+  line-height: 1.8;
+  margin: 0 0 var(--space-20);
+}
+
+.hoursLine {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.dim {
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .bottom {
-  padding-top: var(--space-24);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-top: var(--space-32);
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .bottom p {
-  font-size: 0.9rem;
-  opacity: 0.7;
-  margin: var(--space-8) 0;
+  margin: 0;
 }
 
-.bottom a {
-  color: rgba(255, 255, 255, 0.8);
-  text-decoration: underline;
+.credit {
+  letter-spacing: 0.3px;
 }
 
-.bottom a:hover {
-  color: white;
+@media (max-width: 980px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-40);
+  }
 }
 
 @media (max-width: 768px) {
-  .footer {
-    padding: var(--space-48) 0 var(--space-24);
+  .footer { padding-top: var(--space-56); }
+
+  .top {
+    grid-template-columns: 1fr;
+    gap: var(--space-36);
+    padding-bottom: var(--space-36);
   }
 
-  .content {
-    gap: var(--space-32);
-    margin-bottom: var(--space-32);
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
   }
 }

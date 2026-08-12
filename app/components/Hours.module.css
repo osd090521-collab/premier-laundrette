@@ -1,110 +1,174 @@
-.hours {
-  padding: var(--space-64) 0;
-  background: white;
-  border-top: 1px solid var(--line);
+.section {
+  background: var(--ground);
 }
 
 .inner {
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: var(--space-64);
-  align-items: start;
+  /* Stretch, not start: the map column matches the height of the hours column so
+     the section doesn't end in a band of dead space under a short map. */
+  align-items: stretch;
 }
 
-.left h2 {
-  margin-bottom: var(--space-16);
+.title {
+  margin: 0 0 var(--space-16);
+  font-size: clamp(2rem, 3.6vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--secondary);
 }
 
-.left p {
+.title em {
+  font-style: normal;
+  color: var(--accent-dark);
+}
+
+.lede {
+  max-width: 44ch;
+  margin: 0 0 var(--space-36);
+  font-size: 1rem;
+  line-height: 1.75;
   color: var(--muted);
-  font-size: 1.05rem;
 }
 
-.right {
-  display: grid;
-  gap: var(--space-32);
-}
-
-.hoursBox, .addressBox, .contactBox {
-  padding: var(--space-32);
-  background: var(--ground);
+.hoursCard {
+  padding: var(--space-28) var(--space-32);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
 }
 
-.hoursBox h3, .addressBox h3, .contactBox h3 {
-  margin-bottom: var(--space-16);
-  font-size: 1.1rem;
+.cardTitle {
+  margin: 0 0 var(--space-16);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-.hoursList {
+.list {
+  margin: 0;
+}
+
+.row {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-}
-
-.hourItem {
-  display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  align-items: center;
+  gap: var(--space-16);
   padding: var(--space-12) 0;
   border-bottom: 1px solid var(--line);
 }
 
-.hourItem:last-child {
-  border-bottom: none;
+.row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
-.day {
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.time {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.addressBox p, .contactBox p {
-  margin-bottom: var(--space-12);
+.row dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
   font-size: 0.95rem;
-  line-height: 1.6;
+  color: var(--secondary);
 }
 
-.addressBox p:last-child, .contactBox p:last-child {
-  margin-bottom: 0;
+.row dd {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.mapLink {
-  display: inline-block;
-  margin-top: var(--space-12);
-  font-weight: 500;
-  transition: all 0.2s;
+/* Today's row is the one line most visitors actually came for. */
+.today dt,
+.today dd {
+  color: var(--accent-dark);
+  font-weight: 700;
 }
 
-.mapLink:hover {
-  transform: translateX(4px);
+.todayTag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent-dark);
 }
 
-.contactBox a {
-  font-weight: 500;
+.closed {
+  color: var(--muted) !important;
+  font-weight: 500 !important;
+}
+
+.address {
+  margin: var(--space-32) 0 var(--space-20);
+  font-style: normal;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--secondary);
+}
+
+.directions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-10);
+  min-height: 48px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent-dark);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: gap var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.directions:hover {
+  gap: var(--space-14);
+  border-bottom-color: var(--accent-dark);
+}
+
+.directions:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 4px;
+}
+
+.mapFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  /* min-height keeps the map usable if the left column is ever short; otherwise it
+     fills the stretched grid row. */
+  min-height: 460px;
+  height: 100%;
+  background: var(--warm);
+}
+
+.mapFrame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 980px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-40);
+  }
+
+  .mapFrame { min-height: 0; height: auto; aspect-ratio: 4 / 3; }
 }
 
 @media (max-width: 768px) {
-  .hours {
-    padding: var(--space-48) 0;
-  }
-
-  .inner {
-    grid-template-columns: 1fr;
-    gap: var(--space-32);
-  }
-
-  .right {
-    gap: var(--space-24);
-  }
-
-  .hoursBox, .addressBox, .contactBox {
-    padding: var(--space-24);
-  }
+  .hoursCard { padding: var(--space-20); }
+  .mapFrame { aspect-ratio: 1 / 1; }
 }

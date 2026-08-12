@@ -1,77 +1,217 @@
 .header {
-  background: var(--ground);
-  border-bottom: 1px solid var(--line);
-  padding: var(--space-24) 0;
   position: sticky;
   top: 0;
   z-index: 50;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  background: rgba(251, 248, 243, 0.82);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+
+/* Shrinks and gains a hairline once you leave the top of the page. */
+.scrolled {
+  background: rgba(251, 248, 243, 0.94);
+  border-bottom-color: var(--line);
+  box-shadow: var(--shadow-sm);
 }
 
 .inner {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: var(--space-32);
+  justify-content: space-between;
+  gap: var(--space-40);
+  padding-top: var(--space-20);
+  padding-bottom: var(--space-20);
+  transition: padding var(--dur) var(--ease);
 }
 
-.logo {
-  flex: 1;
+.scrolled .inner {
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
 }
 
-.logo h1 {
-  font-family: 'Crimson Text', Georgia, serif;
-  font-size: 1.5rem;
-  font-weight: 600;
+.logoLink {
+  text-decoration: none;
+  flex: none;
 }
 
 .nav {
   display: flex;
-  gap: var(--space-32);
   align-items: center;
+  gap: var(--space-8);
 }
 
-.nav a {
-  font-size: 0.95rem;
+.navLink {
+  position: relative;
+  padding: var(--space-10) var(--space-14);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: var(--ink-light);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+/* Underline grows from the centre — reads more considered than a full-width bar. */
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  transition: width var(--dur) var(--ease);
+}
+
+.navLink:hover {
   color: var(--ink);
-  transition: color 0.2s;
-  padding: var(--space-8) var(--space-12);
-  border-radius: 4px;
 }
 
-.nav a:hover {
-  color: var(--accent);
-  background: rgba(0, 102, 184, 0.05);
+.navLink:hover::after {
+  width: calc(100% - var(--space-28));
 }
 
-.nav a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.navLink:focus-visible,
+.cta:focus-visible,
+.burger:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
 .cta {
-  background: var(--accent) !important;
-  color: white !important;
-  padding: var(--space-12) var(--space-24) !important;
-  border-radius: 8px;
-  font-weight: 500;
+  margin-left: var(--space-12);
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-sm);
+  background: var(--secondary);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease);
 }
 
 .cta:hover {
-  background: var(--accent-dark) !important;
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* ---- mobile ---- */
+
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 48px;
+  height: 48px;
+  padding: 0 var(--space-10);
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.burgerBar {
+  display: block;
+  height: 1.5px;
+  width: 100%;
+  background: var(--secondary);
+  transition: transform var(--dur) var(--ease), opacity var(--dur-fast) var(--ease);
+}
+
+.bar1 { transform: translateY(6.5px) rotate(45deg); }
+.bar2 { opacity: 0; }
+.bar3 { transform: translateY(-6.5px) rotate(-45deg); }
+
+.drawer {
+  display: none;
 }
 
 @media (max-width: 768px) {
-  .inner {
-    gap: var(--space-16);
-  }
-
   .nav {
-    gap: var(--space-16);
+    display: none;
   }
 
-  .nav a {
-    font-size: 0.875rem;
-    padding: var(--space-8);
+  .burger {
+    display: flex;
+  }
+
+  .inner,
+  .scrolled .inner {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+  }
+
+  .drawer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: 0 var(--space-24);
+    background: var(--ground);
+    border-top: 1px solid var(--line);
+    /* Animate max-height rather than unmounting, so the links can stagger out. */
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition:
+      max-height var(--dur-slow) var(--ease),
+      opacity var(--dur-fast) var(--ease),
+      padding var(--dur) var(--ease);
+  }
+
+  .drawerOpen {
+    max-height: 70vh;
+    opacity: 1;
+    pointer-events: auto;
+    padding: var(--space-16) var(--space-24) var(--space-28);
+  }
+
+  .drawerLink,
+  .drawerCta {
+    display: block;
+    padding: var(--space-16) 0;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--secondary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+
+  .drawerOpen .drawerLink,
+  .drawerOpen .drawerCta {
+    opacity: 1;
+    transform: none;
+  }
+
+  .drawerCta {
+    margin-top: var(--space-16);
+    padding: var(--space-16) var(--space-24);
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--secondary);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    transition-delay: 300ms;
   }
 }

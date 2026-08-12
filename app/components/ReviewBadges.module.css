@@ -1,0 +1,100 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-16);
+}
+
+/* Deliberately oversized. The brief is that the rating registers before anything
+   else on the page, so the badge competes with the headline rather than sitting
+   under it as a footnote. */
+.badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-20);
+  padding: var(--space-20) var(--space-36) var(--space-20) var(--space-24);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-lg);
+  text-decoration: none;
+  transition:
+    transform var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.badge:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-xl);
+}
+
+.badge:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
+}
+
+/* Brand mark stays full-colour — that's what makes it read as a real badge. */
+.mark {
+  flex: none;
+  width: 54px;
+  height: 54px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.label {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--secondary);
+  line-height: 1.1;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.stars svg {
+  width: 23px;
+  height: 23px;
+}
+
+.on { color: #FBBC05; }
+.off { color: var(--line-dark); }
+
+.meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+  letter-spacing: 0.2px;
+}
+
+.meta strong {
+  font-size: 1.05rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .row {
+    gap: var(--space-12);
+  }
+
+  .badge {
+    flex: 1 1 100%;
+    padding: var(--space-16) var(--space-20);
+    gap: var(--space-16);
+  }
+
+  .mark { width: 44px; height: 44px; }
+  .label { font-size: 1.02rem; }
+  .stars svg { width: 20px; height: 20px; }
+  .meta { font-size: 0.84rem; }
+}
